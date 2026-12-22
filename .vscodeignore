@@ -1,0 +1,12 @@
+.vscode/**
+src/**
+out-test/**
+node_modules/**
+tsconfig.json
+.gitignore
+**/*.map
+*.vsix
+images/icon.svg
+theme/assets/**
+CONTRIBUTING.md
+images/picker.png

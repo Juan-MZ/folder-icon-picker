@@ -1,0 +1,13 @@
+{
+  "extension.displayName": "Folder Icon Picker",
+  "extension.description": "Haz clic derecho en una carpeta y elige su icono en una cuadrícula visual. Usa los iconos de todos los temas que tengas instalados (Material Icon Theme, vscode-icons, Symbols y más) sin cambiar tu tema.",
+  "command.changeIcon.title": "Cambiar icono de la carpeta...",
+  "iconTheme.managed.label": "Folder Icon Picker (copia de tu tema)",
+  "config.defaultScope.description": "Dónde se guardan las reglas nuevas si no eliges otra cosa en el selector.",
+  "config.defaultScope.workspace": "Este workspace (`.vscode/settings.json`).",
+  "config.defaultScope.user": "Tu configuración de usuario, para todos los proyectos.",
+  "config.managed.baseTheme.description": "Tema de iconos del que se genera la copia administrada. Lo escribe el selector y solo se usa con temas que no tienen un ajuste propio para asociar carpetas.",
+  "config.managed.associations.description": "Iconos de carpeta de la copia administrada, agrupados por tema base: `{ \"id-del-tema\": { \"nombre de carpeta\": \"id del icono\" } }`.",
+  "config.managed.rootAssociations.description": "Igual que `#folderIconPicker.managed.associations#`, para las carpetas raíz del workspace.",
+  "command.manageIcons.title": "Administrar iconos de carpetas..."
+}

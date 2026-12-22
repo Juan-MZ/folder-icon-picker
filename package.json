@@ -1,0 +1,148 @@
+{
+  "name": "folder-icon-picker",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "1.1.0",
+  "publisher": "JuanMZ",
+  "author": {
+    "name": "JuanMZ"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1f2937",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "folder icon",
+    "icon theme",
+    "explorer",
+    "material icon theme",
+    "vscode-icons",
+    "symbols",
+    "customize"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "folderIconPicker.changeIcon",
+        "title": "%command.changeIcon.title%",
+        "category": "Folder Icon Picker"
+      },
+      {
+        "command": "folderIconPicker.manageIcons",
+        "title": "%command.manageIcons.title%",
+        "category": "Folder Icon Picker"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "folderIconPicker.changeIcon",
+          "when": "explorerResourceIsFolder && (!explorerResourceIsRoot || workspaceFolderCount > 1)",
+          "group": "7_modification@20"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "folderIconPicker.changeIcon",
+          "when": "false"
+        }
+      ]
+    },
+    "iconThemes": [
+      {
+        "id": "folder-icon-picker-managed",
+        "label": "%iconTheme.managed.label%",
+        "path": "./theme/managed-icon-theme.json",
+        "_watch": true
+      }
+    ],
+    "configuration": {
+      "title": "Folder Icon Picker",
+      "properties": {
+        "folderIconPicker.defaultScope": {
+          "type": "string",
+          "enum": [
+            "workspace",
+            "user"
+          ],
+          "enumDescriptions": [
+            "%config.defaultScope.workspace%",
+            "%config.defaultScope.user%"
+          ],
+          "default": "workspace",
+          "markdownDescription": "%config.defaultScope.description%"
+        },
+        "folderIconPicker.managed.baseTheme": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "%config.managed.baseTheme.description%"
+        },
+        "folderIconPicker.managed.associations": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "markdownDescription": "%config.managed.associations.description%"
+        },
+        "folderIconPicker.managed.rootAssociations": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "markdownDescription": "%config.managed.rootAssociations.description%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "bundle": "esbuild src/extension.ts --bundle --platform=node --target=node18 --format=cjs --external:vscode --main-fields=module,main --outfile=dist/extension.js",
+    "compile": "npm run typecheck && npm run bundle -- --sourcemap",
+    "watch": "npm run bundle -- --sourcemap --watch",
+    "test": "esbuild src/test/themeParser.test.ts src/test/iconApplier.test.ts --bundle --platform=node --target=node18 --format=cjs --alias:vscode=./src/test/vscodeMock.ts --main-fields=module,main --outdir=out-test && node --test out-test/themeParser.test.js out-test/iconApplier.test.js",
+    "reset-theme": "node -e \"require('fs').writeFileSync('theme/managed-icon-theme.json', JSON.stringify({ iconDefinitions: {} }))\"",
+    "vscode:prepublish": "npm run reset-theme && npm run typecheck && npm run bundle -- --minify",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "jsonc-parser": "^3.3.1",
+    "typescript": "^7.1.2"
+  },
+  "pricing": "Free"
+}
