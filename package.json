@@ -3,11 +3,19 @@
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
   "version": "1.1.0",
-  "publisher": "JuanMZ",
+  "publisher": "Juan-MZ",
   "author": {
     "name": "JuanMZ"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Juan-MZ/folder-icon-picker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Juan-MZ/folder-icon-picker/issues"
+  },
+  "homepage": "https://github.com/Juan-MZ/folder-icon-picker#readme",
   "icon": "images/icon.png",
   "galleryBanner": {
     "color": "#1f2937",
